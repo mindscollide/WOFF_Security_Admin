@@ -90,9 +90,15 @@ const UserReports = () => {
     setIsModalVisible(false);
   };
   const handleChange = (e) => {
+    const { name } = e.target;
+    // First Name, Last Name, Login ID: letters only, at most 100 characters (also trims pasted text)
+    const value =
+      (name === "FirstName" || name === "LastName" || name === "LDAPAccount")
+        ? e.target.value.replace(/[^a-zA-Z]/g, "").slice(0, 100)
+        : e.target.value;
     setState({
       ...State,
-      [e.target.name]: e.target.value,
+      [name]: value,
     });
   };
   const handleForStatus = (e, value) => {
@@ -169,7 +175,7 @@ const UserReports = () => {
           <TextField
             fullWidth
             name="FirstName"
-            label="Firts Name"
+            label="First Name"
             size="small"
             change={handleChange}
             value={State.FirstName}

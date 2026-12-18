@@ -92,6 +92,26 @@ const AddEditUsers = () => {
     let name = e.target.name;
     let value = e.target.value;
     console.log(val);
+    // Login ID, First Name, Last Name: letters only, at most 100 characters
+    // (also trims pasted text)
+    if (name === "LoginID" || name === "FirstName" || name === "LastName") {
+      setSearchData({
+        ...searchData,
+        [name]: value.replace(/[^a-zA-Z]/g, "").slice(0, 100),
+      });
+      return;
+    }
+    // dropdown cleared (x): back to "any role" / "any status"
+    if (val === null && name === "UserRole") {
+      setSearchData({ ...searchData, UserRole: 0 });
+      setUserRoleValue("");
+      return;
+    }
+    if (val === null && name === "UserStaus") {
+      setSearchData({ ...searchData, UserStatus: 0 });
+      setUserStatusValue("");
+      return;
+    }
     if (val === "Data Entry") {
       setSearchData({ ...searchData, ["UserRole"]: 4 });
       setUserRoleValue(val);
@@ -193,8 +213,8 @@ const AddEditUsers = () => {
       UserRole: 0,
       UserStatus: 0,
     });
-    setUserRoleValue();
-    setUserStatusValue();
+    setUserRoleValue("");
+    setUserStatusValue("");
     dispatch(getAllUserData(resetSearchData));
   };
   const handleCancel = () => {
@@ -703,7 +723,9 @@ const AddEditUsers = () => {
     console.log(requestReducer);
     if (requestReducer.ResponseMessage == "Record Found") {
       setRows(requestReducer.UserDetails);
-      console.log("No record found", requestReducer.UserDetails);
+    } else if (requestReducer.ResponseMessage == "No Record Found") {
+      // no match: empty the table instead of leaving the previous rows
+      setRows([]);
     }
   }, [requestReducer.UserDetails]);
   return (

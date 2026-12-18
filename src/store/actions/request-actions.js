@@ -483,7 +483,7 @@ const getAllUserData = (UserData) => {
         if (response.data.responseCode === 417) {
           console.log("refresh");
           await dispatch(refreshToken());
-          dispatch("getAllUserData", getAllUserData(UserData));
+          dispatch(getAllUserData(UserData));
           console.log("sync");
         } else if (response.data.responseCode === 200) {
           console.log(response.data);

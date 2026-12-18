@@ -307,7 +307,8 @@ const CreateEditRoles = () => {
             rows={rows}
             columns={columns}
             pagination={false}
-            scroll={{ x: "max-content" }}
+            // no sideways scrollbar: the table fits the page width
+            scroll={{ x: undefined }}
           />
         </Col>
       </Row>
